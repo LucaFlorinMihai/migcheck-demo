@@ -5,9 +5,10 @@ CREATE TABLE customers (
 );
 
 CREATE TABLE orders (
-    id int PRIMARY KEY,
+    id bigint PRIMARY KEY,
     customer_id int NOT NULL REFERENCES customers,
     amount numeric(10,2) NOT NULL,
     note text,
-    created_at timestamptz NOT NULL
+    created_at timestamptz NOT NULL,
+    tracking_number text
 );
